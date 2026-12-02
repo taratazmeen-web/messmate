@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import FoodRating from "./FoodRating";
 
 type Category = "Breakfast" | "Lunch" | "Snacks" | "Dinner";
 
@@ -32,8 +33,14 @@ export default function StudentAreaMenu({
   const [items, setItems] = useState<FoodItem[]>([]);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const [selectedFoodItem, setSelectedFoodItem] =
+    useState<FoodItem | null>(null);
 
   const requestId = useRef(0);
+
+  const supportsRatings =
+    areaName === "Main Canteen" ||
+    areaName === "Night Canteen";
 
   useEffect(() => {
     let cancelled = false;
@@ -373,13 +380,36 @@ export default function StudentAreaMenu({
               <div className="mt-8">
                 <p className="mb-4 text-sm text-gray-500">
                   {items.length} available item(s)
+                  {supportsRatings && (
+                    <span> · Tap a food item to rate it</span>
+                  )}
                 </p>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   {items.map((item) => (
                     <article
                       key={item.id}
-                      className="rounded-xl border border-gray-200 bg-white p-5 transition hover:border-green-300"
+                      onClick={() => {
+                        if (supportsRatings) {
+                          setSelectedFoodItem(item);
+                        }
+                      }}
+                      onKeyDown={(event) => {
+                        if (
+                          supportsRatings &&
+                          (event.key === "Enter" || event.key === " ")
+                        ) {
+                          event.preventDefault();
+                          setSelectedFoodItem(item);
+                        }
+                      }}
+                      role={supportsRatings ? "button" : undefined}
+                      tabIndex={supportsRatings ? 0 : undefined}
+                      className={`rounded-xl border border-gray-200 bg-white p-5 transition hover:border-green-300 ${
+                        supportsRatings
+                          ? "cursor-pointer hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-green-600"
+                          : ""
+                      }`}
                     >
                       <div className="flex items-center justify-between gap-4">
                         <h3 className="font-semibold">
@@ -390,6 +420,12 @@ export default function StudentAreaMenu({
                           Available
                         </span>
                       </div>
+
+                      {supportsRatings && (
+                        <p className="mt-3 text-xs font-medium text-green-700">
+                          Tap to view and rate →
+                        </p>
+                      )}
                     </article>
                   ))}
                 </div>
@@ -398,6 +434,15 @@ export default function StudentAreaMenu({
           </section>
         )}
       </div>
+
+      {selectedFoodItem && supportsRatings && (
+        <FoodRating
+          areaId={areaId}
+          foodItemId={selectedFoodItem.id}
+          foodItemName={selectedFoodItem.name}
+          onClose={() => setSelectedFoodItem(null)}
+        />
+      )}
     </main>
   );
 }

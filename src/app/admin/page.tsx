@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import FoodRatingInsights from "./FoodRatingInsights";
 
 type Area = "Mess" | "Main Canteen" | "Night Canteen";
 type Category = "Breakfast" | "Lunch" | "Snacks" | "Dinner";
@@ -131,7 +132,6 @@ export default function AdminPage() {
           return;
         }
 
-        // Any account present in admin_users is an admin.
         const { data: admin, error: adminError } = await supabase
           .from("admin_users")
           .select("user_id")
@@ -655,6 +655,9 @@ export default function AdminPage() {
             </div>
           </div>
         </section>
+
+        {/* Food rating insights */}
+        <FoodRatingInsights />
 
         {/* Admin invitations */}
         <section className="mt-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
