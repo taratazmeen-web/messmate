@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# MessMate 🍽️
+
+**Find what's cooking on campus.**
+
+MessMate is a campus food availability platform that helps students explore daily menus and check food availability across different campus dining areas.
+
+🌐 **Live Application:** https://messmate-sigma-three.vercel.app/
+
+## Features
+
+- **Three dining areas:** Browse the Mess, Main Canteen and Night Canteen.
+- **Daily menus:** View published food menus.
+- **Food search:** Search for food items across dining areas.
+- **Availability tracking:** Check whether food items are available.
+- **Thought of the Day:** A daily thought displayed on the homepage.
+- **Admin dashboard:** Manage food items, menus and availability.
+- **Admin invitations:** Admin access is invitation-based.
+- **Installable app:** Add MessMate to your phone's Home Screen for an app-like experience.
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Supabase
+- Tailwind CSS
+- Vercel
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/taratazmeen-web/messmate.git
+cd messmate
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root.
+
+Add the following variables using your own Supabase project credentials:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+SUPABASE_SECRET_KEY=
+```
+
+**Important:** Never commit `.env.local` or expose your Supabase secret key.
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+```
 
-## Learn More
+## Install MessMate on Your Phone
 
-To learn more about Next.js, take a look at the following resources:
+**iPhone:**
+1. Open the live application in Safari.
+2. Tap the Share icon.
+3. Select Add to Home Screen.
+4. Tap Add.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Android:**
+1. Open the live application in Chrome.
+2. Open the browser menu.
+3. Select Install app or Add to Home Screen, if available.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Status
 
-## Deploy on Vercel
+MessMate is deployed and available online.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The application is built to make campus food information easier to access while providing administrators with tools to manage menus and availability.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+**Built with ❤️ for a better campus food experience.**
