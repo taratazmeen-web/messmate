@@ -10,6 +10,7 @@ type Category = "Breakfast" | "Lunch" | "Snacks" | "Dinner";
 type FoodItem = {
   id: string;
   name: string;
+  price: number | null;
 };
 
 type Props = {
@@ -174,7 +175,7 @@ export default function StudentAreaMenu({
 
       const { data: foodItems, error: foodError } = await supabase
         .from("food_items")
-        .select("id, name")
+        .select("id, name, price")
         .in("id", availableIds);
 
       if (currentRequest !== requestId.current) return;
@@ -184,7 +185,7 @@ export default function StudentAreaMenu({
       }
 
       setItems(
-        (foodItems || []).sort((a, b) =>
+        ((foodItems || []) as FoodItem[]).sort((a, b) =>
           a.name.localeCompare(b.name)
         )
       );
@@ -416,9 +417,17 @@ export default function StudentAreaMenu({
                           {item.name}
                         </h3>
 
-                        <span className="shrink-0 rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
-                          Available
-                        </span>
+                        <div className="flex shrink-0 items-center gap-2">
+                          {item.price !== null && item.price !== undefined && (
+                            <span className="font-bold text-green-800">
+                              ₹{Number(item.price).toFixed(0)}
+                            </span>
+                          )}
+
+                          <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">
+                            Available
+                          </span>
+                        </div>
                       </div>
 
                       {supportsRatings && (
